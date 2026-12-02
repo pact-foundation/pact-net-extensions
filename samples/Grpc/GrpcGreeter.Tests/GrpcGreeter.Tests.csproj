@@ -13,7 +13,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="PactNet.Output.Xunit" Version="$(PactNetVersion)" />
+    <PackageReference Include="PactNet.Output.Xunit" Version="1.0.0" />
     <PackageReference Include="PactNet" Version="$(PactNetVersion)" />
     <ProjectReference Include="..\GrpcGreeter\GrpcGreeter.csproj" />
   </ItemGroup>

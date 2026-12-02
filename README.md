@@ -6,39 +6,17 @@ using the protobuf plugin. This repository contains wrappers, not plugin drivers
 or native plugins. PactNet owns mock servers, verification, logging, pact writing,
 and native resource cleanup.
 
-## Development Status
+## Packages
 
-The wrapper requires the synchronous plugin API from pending
-[PactNet #551](https://github.com/pact-foundation/pact-net/pull/551).
-Local builds use a pinned checkout to produce development packages. A compatible
-published PactNet dependency is required before releasing the wrapper; publishing
-is blocked during bootstrap.
+### PactNet.Extensions.Grpc
 
-## Local Setup
+A fluent wrapper for unary gRPC Pact V4 interactions using the Pact protobuf plugin.
 
-Prerequisites: .NET SDK 8.0.4xx, Git, Bash, jq, curl, gzip, tar, and SHA-256
-tooling. Windows commands use Git Bash, with jq on PATH. Linux ARM64 may also require
-`protoc` on `PATH`; CI installs `protobuf-compiler`. Bootstrap downloads the
-upstream FFI 0.4.27 libraries and verifies their checksums.
+**NuGet:** `dotnet add package PactNet.Extensions.Grpc`
 
-```shell
-bash scripts/bootstrap-pactnet.sh
-bash scripts/install-grpc-plugin.sh
-bash scripts/test-release.sh
-bash scripts/release.sh test grpc
-bash scripts/release.sh pack-local grpc
-```
+**Requirements:** PactNet 5.1.0+, .NET Standard 2.0+
 
-All downloaded tools, upstream checkouts, local packages, and generated pacts live
-under ignored `artifacts/`. The bootstrap does not modify PactNet source or publish
-anything. An existing checkout at the pinned commit can be supplied with
-`PACTNET_SOURCE_DIR`. Native plugins are installed only in `artifacts/plugins`,
-not your home directory.
-
-The local `.nupkg` and `.snupkg` are in `artifacts/release/grpc/` and depend on
-`5.0.0-plugin.551.local`. They are development artifacts, not publishable releases.
-
-## gRPC Usage
+## Quick Start
 
 ```csharp
 using PactNet;
@@ -66,18 +44,43 @@ await pact.VerifyAsync(async context =>
 example is in the [Greeter sample](samples/Grpc/README.md). `WithBody` completes
 the interaction; use a new `UponReceiving` for another interaction.
 
-Omit `pluginVersion` to delegate version selection to the plugin framework. This
+## Configuration
+
+**Plugin Version:** Omit `pluginVersion` to delegate version selection to the plugin framework. This
 does not guarantee a specific version or an offline installation: install the
 plugin and pin its version in reproducible CI. The wrapper version and native
-plugin version are independent. Provider verification uses the normal PactNet
-`PactVerifier`, not a separate verifier in the extension.
+plugin version are independent. 
+
+**Verification:** Provider verification uses the normal PactNet `PactVerifier`, not a separate verifier in the extension.
+
+## Limitations
 
 Only synchronous unary interactions are covered here. Async messaging and gRPC
 streaming are not provided by this wrapper. The protobuf mock server tracks calls
 by service method, so tests with multiple interactions on one method must explicitly
 exercise each request rather than relying solely on verification success.
 
-## Contributing And Releases
+## Development
+
+### Local Setup
+
+Prerequisites: .NET SDK 8.0.4xx, Git, Bash, jq, curl, gzip, tar, and SHA-256
+tooling. Windows commands use Git Bash, with jq on PATH. Linux ARM64 may also require
+`protoc` on `PATH`; CI installs `protobuf-compiler`. Setup downloads and installs
+the upstream FFI 0.4.27 libraries and verifies their checksums.
+
+```shell
+bash scripts/install-grpc-plugin.sh
+bash scripts/test-release.sh
+bash scripts/release.sh test grpc
+bash scripts/release.sh pack-local grpc
+```
+
+All downloaded tools, native plugins, and generated pacts live under ignored
+`artifacts/`. Native plugins are installed only in `artifacts/plugins`,
+not your home directory. PactNet 5.1.0 and dependencies are fetched from NuGet.org.
+
+### Contributing And Releases
 
 - [Developer testing](docs/developer-testing.md): native tests, act, and local NuGet publication.
 - [Wrapper-author workshop](docs/writing-a-wrapper.md): raw API, thin fluent wrapper, tests, and registration.
