@@ -15,7 +15,7 @@
   <ItemGroup>
     <PackageReference Include="PactNet" Version="$(PactNetVersion)" />
     <ProjectReference Include="..\..\..\src\PactNet.Extensions.Grpc\PactNet.Extensions.Grpc.csproj" />
-    <PackageReference Include="PactNet.Output.Xunit" Version="$(PactNetVersion)" />
+    <PackageReference Include="PactNet.Output.Xunit" Version="1.0.0" />
     <ProjectReference Include="..\GrpcGreeterClient\GrpcGreeterClient.csproj" />
   </ItemGroup>
   <ItemGroup>

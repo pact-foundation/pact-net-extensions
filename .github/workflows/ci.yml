@@ -38,7 +38,6 @@ jobs:
           global-json-file: global.json
       - if: runner.os == 'Linux'
         run: sudo -n apt-get update && sudo -n apt-get install -y protobuf-compiler
-      - run: bash scripts/bootstrap-pactnet.sh
       - if: matrix.extension.installPlugin != ''
         env:
           INSTALL_SCRIPT: ${{ matrix.extension.installPlugin }}

@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <PactNetVersion>5.0.0-plugin.551.local</PactNetVersion>
+    <PactNetVersion>5.1.0</PactNetVersion>
     <LangVersion>12.0</LangVersion>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
