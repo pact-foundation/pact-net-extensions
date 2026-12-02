@@ -22,7 +22,7 @@ select_release() {
 }
 
 run_tests() {
-    local extension=$1 config=${2:-"$root/NuGet.config"} project name value
+    local extension=$1 project name value
     local environment=("PACT_PLUGIN_DIR=$root/artifacts/plugins")
     while IFS=$'\t' read -r name value; do
         value=${value%$'\r'}
@@ -35,7 +35,7 @@ run_tests() {
             project_path=$(cygpath -w "$project_path")
         fi
         env "${environment[@]}" dotnet test "$project_path" --configuration Release \
-            --framework net8.0 --verbosity minimal --configfile "$config"
+            --framework net8.0 --verbosity minimal
     done < <(jq -r '.tests[]' <<< "$extension")
 }
 
@@ -79,9 +79,7 @@ main() {
         fi
         return
     fi
-    local nuget_config="$root/NuGet.config"
-    if [[ "$command" == pack-local || "$command" == test ]]; then nuget_config="$root/NuGet.fork.config"; fi
-    run_tests "$extension" "$nuget_config"
+    run_tests "$extension"
     if [[ "$command" == pack || "$command" == pack-local ]]; then
         project=$(jq -r '.project' <<< "$extension")
         project=${project%$'\r'}
@@ -93,8 +91,7 @@ main() {
         local release_build=false
         if [[ "$command" == pack ]]; then release_build=true; fi
         dotnet pack "$project_path" --configuration Release --no-build \
-            --output "$root/artifacts/release/$slug" -p:ReleaseBuild="$release_build" \
-            --configfile "$nuget_config"
+            --output "$root/artifacts/release/$slug" -p:ReleaseBuild="$release_build"
     fi
 }
 
