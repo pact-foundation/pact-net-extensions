@@ -4,8 +4,7 @@
 
 Build a friendly protocol-specific API outside PactNet, with no `InternalsVisibleTo`
 from PactNet and no direct FFI calls. This workshop uses the executable gRPC sample
-as the reference implementation. It requires the public API from PR #551; see the
-root README for its pinned bootstrap and publication restriction.
+as the reference implementation. It requires PactNet 5.1.0 or later.
 
 PactNet and its native plugin driver own server startup, matching, logs, pact
 writing, plugin discovery, and disposal. A .NET wrapper translates domain inputs
@@ -97,6 +96,4 @@ Follow [the release guide](releases.md) for independent package tags.
 
 Completion criteria: a clean checkout can build a separate wrapper using public
 PactNet packages, raw consumers work without it, the sample verifies end to end,
-and the wrapper has an independently selectable version and release. While #551
-is unreleased, the pinned local packages prove the public assembly boundary but
-do not satisfy the published-package release prerequisite.
+and the wrapper has an independently selectable version and release.

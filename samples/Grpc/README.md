@@ -22,8 +22,7 @@ is needed for the test command.
 
 The consumer includes a negative test for an unexercised request. The provider
 includes a negative test for an unavailable endpoint and a successful verification.
-Plugin version `0.8.0` is explicit in the consumer. gRPC packages use `2.84.0` to
-include Linux ARM64 fixes discussed in PactNet #551.
+Plugin version `0.8.0` is explicit in the consumer.
 
 ### Running Tests Independently
 

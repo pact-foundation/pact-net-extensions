@@ -17,6 +17,26 @@ in order, then creates the wrapper's `.nupkg` and `.snupkg`. The provider fixtur
 uses port 5000, which must be free. Plugins, generated pacts, and development 
 output stay under ignored `artifacts/`.
 
+## Testing Against A PactNet Fork
+
+For plugin authors developing against unreleased PactNet changes, use the 
+`use-pactnet-fork.sh` script to build and test against a local PactNet checkout:
+
+```shell
+PACTNET_SOURCE_DIR=/path/to/pact-net bash scripts/use-pactnet-fork.sh
+bash scripts/install-grpc-plugin.sh
+bash scripts/release.sh test grpc
+```
+
+The `use-pactnet-fork.sh` script clones or uses an existing PactNet checkout,
+builds its packages locally, and places them in `artifacts/packages/`. NuGet.config
+is configured to prefer the local feed, so the wrapper and tests will use your
+forked version. After testing, the wrapper can still be released against the
+published PactNet version by cleaning `artifacts/packages/`.
+
+This workflow allows plugin authors to validate wrapper changes against pending
+PactNet releases before those changes are published to NuGet.org.
+
 ## CI With Act
 
 Install [act](https://github.com/nektos/act) and start Docker. Run from the
